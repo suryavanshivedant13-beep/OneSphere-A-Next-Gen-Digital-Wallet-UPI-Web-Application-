@@ -3,7 +3,14 @@ OneSphere/
 ├── app.py
 ├── README.md
 ├── requirements.txt
+├── .gitignore
+├── .env.example
 │
-└── database/
-    ├── schema.sql
-    └── sample_data.sql
+├── database/
+│   └── schema.sql
+│
+├── templates/
+│
+├── static/
+│
+└── screenshots/
