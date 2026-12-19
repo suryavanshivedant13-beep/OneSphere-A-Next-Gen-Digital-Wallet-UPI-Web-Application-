@@ -1,0 +1,10 @@
+Flask
+Werkzeug
+psycopg2-binary
+qrcode[pil]
+Pillow
+Jinja2
+MarkupSafe
+itsdangerous
+click
+blinker
