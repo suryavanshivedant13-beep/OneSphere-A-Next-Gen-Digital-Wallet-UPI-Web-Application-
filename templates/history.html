@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0,
+                   maximum-scale=1.0, user-scalable=no">
+
+    <title>OneSphere - Passbook</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+
+        /* =====================================================
+           BODY
+        ===================================================== */
+
+        body {
+            background-color: lightgray;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           MOBILE SHELL
+        ===================================================== */
+
+        .mobile-shell {
+            width: 100%;
+            max-width: 420px;
+
+            background: whitesmoke;
+
+            min-height: 100vh;
+
+            box-shadow: 0 10px 30px gray;
+
+            overflow: hidden;
+
+            padding-bottom: 20px;
+        }
+
+
+        /* =====================================================
+           TOP NAVBAR
+        ===================================================== */
+
+        .top-navbar {
+            background-color: deepskyblue;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 12px 20px;
+
+            color: white;
+        }
+
+
+        .brand h1 {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+
+        .brand p {
+            font-size: 0.65rem;
+        }
+
+
+        .back-button {
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 1rem;
+        }
+
+
+        /* =====================================================
+           MAIN CONTAINER
+        ===================================================== */
+
+        .main-container {
+            padding: 15px;
+        }
+
+
+        /* =====================================================
+           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+            display: flex;
+            align-items: center;
+
+            gap: 10px;
+
+            margin-bottom: 15px;
+        }
+
+
+        .page-header-icon {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 12px;
+
+            background: aliceblue;
+            color: blue;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 1rem;
+        }
+
+
+        .page-header h2 {
+            font-size: 1.1rem;
+        }
+
+
+        .page-header p {
+            font-size: 0.7rem;
+            color: gray;
+
+            margin-top: 3px;
+        }
+
+
+        /* =====================================================
+           SECTION CARD
+        ===================================================== */
+
+        .section-card {
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 15px;
+
+            margin-bottom: 15px;
+
+            box-shadow: 0 2px 8px lightgray;
+        }
+
+
+        /* =====================================================
+           TRANSACTION ROW
+        ===================================================== */
+
+        .txn-row {
+            display: flex;
+
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid whitesmoke;
+        }
+
+
+        .txn-row:last-child {
+            border-bottom: none;
+        }
+
+
+        /* =====================================================
+           LEFT SIDE
+        ===================================================== */
+
+        .txn-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            min-width: 0;
+        }
+
+
+        /* =====================================================
+           ROUND ICON
+        ===================================================== */
+
+        .txn-round-icon {
+            width: 36px;
+            height: 36px;
+
+            min-width: 36px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 0.85rem;
+        }
+
+
+        /* Money Sent */
+
+        .debit-bg {
+            background: mistyrose;
+            color: red;
+        }
+
+
+        /* Money Received */
+
+        .credit-bg {
+            background: honeydew;
+            color: green;
+        }
+
+
+        /* =====================================================
+           TRANSACTION DETAILS
+        ===================================================== */
+
+        .txn-details {
+            min-width: 0;
+        }
+
+
+        .txn-details h3 {
+            font-size: 0.8rem;
+
+            white-space: nowrap;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            max-width: 180px;
+        }
+
+
+        .txn-details p {
+            font-size: 0.65rem;
+
+            color: gray;
+
+            margin-top: 3px;
+        }
+
+
+        .txn-category {
+            font-size: 0.6rem;
+
+            color: gray;
+
+            margin-top: 3px;
+        }
+
+
+        /* =====================================================
+           RIGHT SIDE
+        ===================================================== */
+
+        .txn-right {
+            text-align: right;
+
+            min-width: 90px;
+        }
+
+
+        .txn-amount {
+            font-size: 0.8rem;
+
+            font-weight: bold;
+        }
+
+
+        .debit-amount {
+            color: red;
+        }
+
+
+        .credit-amount {
+            color: green;
+        }
+
+
+        .txn-status {
+            font-size: 0.58rem;
+
+            margin-top: 3px;
+        }
+
+
+        .debit-status {
+            color: red;
+        }
+
+
+        .credit-status {
+            color: green;
+        }
+
+
+        /* =====================================================
+           EMPTY HISTORY
+        ===================================================== */
+
+        .empty-history {
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 40px 15px;
+
+            text-align: center;
+
+            box-shadow: 0 2px 8px lightgray;
+        }
+
+
+        .empty-history i {
+            font-size: 2rem;
+
+            color: gray;
+
+            margin-bottom: 12px;
+        }
+
+
+        .empty-history h3 {
+            font-size: 0.95rem;
+
+            margin-bottom: 6px;
+        }
+
+
+        .empty-history p {
+            font-size: 0.7rem;
+
+            color: gray;
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         MOBILE APP SHELL
+    ====================================================== -->
+
+    <div class="mobile-shell">
+
+
+        <!-- =================================================
+             TOP NAVBAR
+        ================================================== -->
+
+        <nav class="top-navbar">
+
+            <a href="/dashboard" class="back-button">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+
+
+            <div class="brand">
+
+                <h1>OneSphere</h1>
+
+                <p>UPI • Wallet • AI</p>
+
+            </div>
+
+
+            <div style="font-size: 0.8rem;">
+
+                <i class="fa-solid fa-book"></i>
+
+                Passbook
+
+            </div>
+
+        </nav>
+
+
+        <!-- =================================================
+             MAIN CONTENT
+        ================================================== -->
+
+        <div class="main-container">
+
+
+            <!-- =================================================
+                 PAGE HEADER
+            ================================================== -->
+
+            <div class="page-header">
+
+                <div class="page-header-icon">
+
+                    <i class="fa-solid fa-receipt"></i>
+
+                </div>
+
+
+                <div>
+
+                    <h2>
+                        Transaction History
+                    </h2>
+
+                    <p>
+                        Your recent money transactions
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================================
+                 TRANSACTIONS
+            ================================================== -->
+
+            {% if transactions %}
+
+                <div class="section-card">
+
+
+                    {% for txn in transactions %}
+
+
+                        <!-- =====================================
+                             MONEY RECEIVED
+                        ====================================== -->
+
+                        {% if txn['txn_type'] == 'credit' %}
+
+                            <div class="txn-row">
+
+
+                                <div class="txn-left">
+
+                                    <div class="txn-round-icon credit-bg">
+
+                                        <i class="fa-solid fa-arrow-down"></i>
+
+                                    </div>
+
+
+                                    <div class="txn-details">
+
+                                        <h3>
+                                            {{ txn['payee'] or 'Money Received' }}
+                                        </h3>
+
+
+                                        <p>
+
+                                            {% if txn['date_time'] %}
+
+                                                {{ txn['date_time'].strftime('%d %b %Y, %I:%M %p') }}
+
+                                            {% endif %}
+
+                                        </p>
+
+
+                                        {% if txn['category'] %}
+
+                                            <div class="txn-category">
+
+                                                {{ txn['category'] }}
+
+                                            </div>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="txn-right">
+
+                                    <div class="txn-amount credit-amount">
+
+                                        +₹{{ "%.2f"|format(txn['amount']) }}
+
+                                    </div>
+
+
+                                    <div class="txn-status credit-status">
+
+                                        Money Added
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                        <!-- =====================================
+                             MONEY SENT
+                        ====================================== -->
+
+                        {% else %}
+
+                            <div class="txn-row">
+
+
+                                <div class="txn-left">
+
+                                    <div class="txn-round-icon debit-bg">
+
+                                        <i class="fa-solid fa-arrow-up"></i>
+
+                                    </div>
+
+
+                                    <div class="txn-details">
+
+                                        <h3>
+                                            {{ txn['payee'] or 'Payment' }}
+                                        </h3>
+
+
+                                        <p>
+
+                                            {% if txn['date_time'] %}
+
+                                                {{ txn['date_time'].strftime('%d %b %Y, %I:%M %p') }}
+
+                                            {% endif %}
+
+                                        </p>
+
+
+                                        {% if txn['category'] %}
+
+                                            <div class="txn-category">
+
+                                                {{ txn['category'] }}
+
+                                            </div>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="txn-right">
+
+                                    <div class="txn-amount debit-amount">
+
+                                        -₹{{ "%.2f"|format(txn['amount']) }}
+
+                                    </div>
+
+
+                                    <div class="txn-status debit-status">
+
+                                        Money Subtracted
+
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+                        {% endif %}
+
+
+                    {% endfor %}
+
+                </div>
+
+
+            <!-- =================================================
+                 NO TRANSACTIONS
+            ================================================== -->
+
+            {% else %}
+
+                <div class="empty-history">
+
+                    <i class="fa-solid fa-receipt"></i>
+
+                    <h3>
+                        No Transactions Yet
+                    </h3>
+
+                    <p>
+                        Your payments and received money
+                        will appear here.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         GLOBAL JAVASCRIPT
+    ====================================================== -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>
