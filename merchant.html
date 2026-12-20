@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <title>OneSphere - Merchant Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <style>
+        /* ==============================
+           Global Styles
+        ============================== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: lightgray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* ==============================
+           Mobile Container
+        ============================== */
+        .mobile-shell {
+            width: 100%;
+            max-width: 420px;
+            background: whitesmoke;
+            min-height: 100vh;
+
+            box-shadow: 0 10px 30px gray;
+            overflow: hidden;
+
+            display: flex;
+            flex-direction: column;
+
+            padding-bottom: 25px;
+        }
+
+        /* ==============================
+           Top Navigation
+        ============================== */
+        .top-navbar {
+            background-color: deepskyblue;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 15px 20px;
+
+            color: white;
+        }
+
+        .business-name {
+            font-size: 1.2rem;
+        }
+
+        .business-category {
+            opacity: 0.9;
+        }
+
+        .logout-icon {
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        /* ==============================
+           Consumer / Merchant Switch
+        ============================== */
+        .portal-switch {
+            display: flex;
+            gap: 6px;
+
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px;
+
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        .portal-switch a {
+            color: white;
+            text-decoration: none;
+
+            padding: 6px 10px;
+            border-radius: 7px;
+
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .portal-switch a:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .merchant-active {
+            background: white;
+            color: deepskyblue !important;
+        }
+
+        /* ==============================
+           Main Container
+        ============================== */
+        .main-container {
+            padding: 15px;
+            flex-grow: 1;
+        }
+
+        /* ==============================
+           Balance Card
+        ============================== */
+        .balance-card {
+            background: linear-gradient(
+                135deg,
+                deepskyblue,
+                royalblue
+            );
+
+            color: white;
+
+            padding: 22px 20px;
+            border-radius: 16px;
+
+            text-align: center;
+            margin-bottom: 15px;
+
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .balance-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .balance-card h2 {
+            font-size: 2.2rem;
+            margin: 6px 0;
+        }
+
+        .merchant-vpa {
+            opacity: 0.8;
+            font-size: 0.75rem;
+        }
+
+        /* ==============================
+           Statistics Cards
+        ============================== */
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .stat-box {
+            background: white;
+
+            padding: 12px;
+            border-radius: 12px;
+
+            text-align: center;
+
+            border: 1px solid lightgray;
+
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
+        }
+
+        .stat-box p {
+            font-size: 0.75rem;
+            color: gray;
+
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .stat-box h4 {
+            font-size: 1.1rem;
+            margin-top: 4px;
+        }
+
+        .sales-value {
+            color: forestgreen;
+        }
+
+        .transaction-value {
+            color: royalblue;
+        }
+
+        /* ==============================
+           Feature Menu
+        ============================== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .menu-btn {
+            background: white;
+
+            padding: 18px 15px;
+            border-radius: 14px;
+
+            text-align: center;
+            text-decoration: none;
+
+            color: #333;
+            font-weight: bold;
+
+            border: 1px solid lightgray;
+
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+
+            transition: 0.2s;
+        }
+
+        .menu-btn:hover {
+            background: #f0f8ff;
+        }
+
+        .menu-btn i {
+            font-size: 1.5rem;
+            color: deepskyblue;
+
+            margin-bottom: 8px;
+
+            display: block;
+        }
+
+        /* ==============================
+           Logout Button
+        ============================== */
+        .logout-btn {
+            display: block;
+            width: 100%;
+
+            padding: 12px;
+
+            background: #ff4d4d;
+            color: white;
+
+            text-align: center;
+            text-decoration: none;
+
+            border-radius: 12px;
+
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==============================
+         Merchant Dashboard
+    ============================== -->
+    <div class="mobile-shell">
+
+        <!-- ==============================
+             Top Navigation
+        ============================== -->
+        <nav class="top-navbar">
+
+            <div>
+                <h2 class="business-name">
+                    {{ merchant.business_name }}
+                </h2>
+
+                <small class="business-category">
+                    <i class="fa-solid fa-store"></i>
+                    {{ merchant.category }}
+                </small>
+
+                <!-- Consumer / Merchant Switch -->
+                <div class="portal-switch">
+
+                    <!-- Consumer -->
+                    <a href="/dashboard">
+                        <i class="fa-solid fa-user"></i>
+                        Consumer
+                    </a>
+
+                    <!-- Merchant Active -->
+                    <a href="/merchant" class="merchant-active">
+                        <i class="fa-solid fa-store"></i>
+                        Merchant
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Logout -->
+            <a
+                href="/merchant_logout"
+                class="logout-icon"
+                title="Logout"
+            >
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+
+        </nav>
+
+        <!-- ==============================
+             Main Content
+        ============================== -->
+        <div class="main-container">
+
+            <!-- ==============================
+                 Balance Card
+            ============================== -->
+            <div class="balance-card">
+
+                <p class="balance-label">
+                    Available Business Balance
+                </p>
+
+                <h2>
+                    ₹{{ "%.2f"|format(merchant.balance) }}
+                </h2>
+
+                <small class="merchant-vpa">
+                    <i class="fa-solid fa-qrcode"></i>
+                    VPA: {{ merchant.merchant_vpa }}
+                </small>
+
+            </div>
+
+            <!-- ==============================
+                 Statistics Summary
+            ============================== -->
+            <div class="stats-row">
+
+                <!-- Total Sales -->
+                <div class="stat-box">
+                    <p>Total Sales</p>
+
+                    <h4 class="sales-value">
+                        ₹{{ "%.2f"|format(total_sales) }}
+                    </h4>
+                </div>
+
+                <!-- Transaction Count -->
+                <div class="stat-box">
+                    <p>Transactions</p>
+
+                    <h4 class="transaction-value">
+                        {{ txn_count }} Payments
+                    </h4>
+                </div>
+
+            </div>
+
+            <!-- ==============================
+                 Feature Menu
+            ============================== -->
+            <div class="menu-grid">
+
+                <!-- Merchant QR -->
+                <a href="/merchant_qr" class="menu-btn">
+                    <i class="fa-solid fa-qrcode"></i>
+                    View QR Code
+                </a>
+
+                <!-- Settlements -->
+                <a href="/merchant_settlements" class="menu-btn">
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    Settlements
+                </a>
+
+                <!-- Send Payment -->
+                <a href="/merchant_pay" class="menu-btn">
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                    Send Payment
+                </a>
+
+                <!-- Analytics -->
+                <a href="/merchant_settlements" class="menu-btn">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Analytics
+                </a>
+
+            </div>
+
+            <!-- ==============================
+                 Logout
+            ============================== -->
+            <a href="/merchant_logout" class="logout-btn">
+                <i class="fa-solid fa-power-off"></i>
+                Logout Portal
+            </a>
+
+        </div>
+
+    </div>
+<script src="{{ url_for('static', filename='js/script1.js') }}"></script>
+
+</body>
+
+</html>

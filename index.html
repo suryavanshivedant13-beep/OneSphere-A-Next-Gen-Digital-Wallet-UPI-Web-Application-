@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <title>OneSphere - Dashboard</title>
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    >
+
+    <style>
+        /* ==============================
+           Global Styles
+        ============================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        /* ==============================
+           Body
+        ============================== */
+
+        body {
+            background-color: lightgray;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            min-height: 100vh;
+        }
+
+        /* ==============================
+           Mobile Shell
+        ============================== */
+
+        .mobile-shell {
+            width: 100%;
+            max-width: 420px;
+
+            background: whitesmoke;
+
+            min-height: 100vh;
+
+            box-shadow: 0 10px 30px gray;
+
+            overflow: hidden;
+
+            padding-bottom: 20px;
+        }
+
+        /* ==============================
+           Top Navigation
+        ============================== */
+
+        .top-navbar {
+            background-color: deepskyblue;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            padding: 15px 20px;
+
+            color: white;
+        }
+
+        /* ==============================
+           Brand
+        ============================== */
+
+        .brand h1 {
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .brand p {
+            font-size: 0.65rem;
+            margin-top: 2px;
+        }
+
+        /* ==============================
+           Consumer / Merchant Switch
+        ============================== */
+
+        .nav-toggles {
+            display: flex;
+
+            background: rgba(255, 255, 255, 0.2);
+
+            border-radius: 10px;
+
+            padding: 4px;
+
+            gap: 4px;
+        }
+
+        .toggle-btn {
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            gap: 5px;
+
+            padding: 7px 10px;
+
+            border-radius: 7px;
+
+            font-size: 0.7rem;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+            color: white;
+        }
+
+        .toggle-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .toggle-btn.active {
+            background: white;
+
+            color: deepskyblue;
+        }
+
+        /* ==============================
+           Logout
+        ============================== */
+
+        .logout-btn {
+            color: white;
+
+            font-size: 1rem;
+
+            text-decoration: none;
+
+            margin-left: 5px;
+        }
+
+        /* ==============================
+           Main Container
+        ============================== */
+
+        .main-container {
+            padding: 15px;
+        }
+
+        /* ==============================
+           Balance Card
+        ============================== */
+
+        .balance-card {
+            background: linear-gradient(
+                135deg,
+                deepskyblue,
+                royalblue
+            );
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            color: white;
+
+            position: relative;
+
+            margin-bottom: 15px;
+        }
+
+        .btn-passbook {
+            position: absolute;
+
+            top: 20px;
+            right: 20px;
+
+            background: rgba(255, 255, 255, 0.2);
+
+            color: white;
+
+            padding: 6px 12px;
+
+            border-radius: 8px;
+
+            font-size: 0.75rem;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .btn-passbook:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .balance-label {
+            font-size: 0.75rem;
+
+            opacity: 0.9;
+        }
+
+        .balance-amount {
+            font-size: 2.2rem;
+
+            margin: 8px 0;
+        }
+
+        .account-info {
+            font-size: 0.75rem;
+        }
+
+        .vpa-badge {
+            display: inline-block;
+
+            background: rgba(255, 255, 255, 0.2);
+
+            padding: 4px 10px;
+
+            border-radius: 8px;
+
+            font-size: 0.7rem;
+
+            margin-top: 8px;
+        }
+
+        /* ==============================
+           Quick Actions
+        ============================== */
+
+        .quick-actions-row {
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 8px;
+
+            margin-bottom: 15px;
+        }
+
+        .action-box {
+            flex: 1;
+
+            background: white;
+
+            border-radius: 14px;
+
+            padding: 12px 2px;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            color: black;
+
+            box-shadow: 0 2px 8px lightgray;
+        }
+
+        .action-box:hover {
+            background-color: #f8f8f8;
+        }
+
+        .action-label {
+            font-size: 0.7rem;
+
+            font-weight: bold;
+        }
+
+        /* ==============================
+           Icons
+        ============================== */
+
+        .squircle-icon {
+            width: 38px;
+            height: 38px;
+
+            margin: 0 auto 6px auto;
+
+            border-radius: 12px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 1rem;
+        }
+
+        .bg-green {
+            background: honeydew;
+            color: green;
+        }
+
+        .bg-blue {
+            background: aliceblue;
+            color: blue;
+        }
+
+        .bg-gray {
+            background: whitesmoke;
+            color: gray;
+        }
+
+        .bg-pink {
+            background: mistyrose;
+            color: deeppink;
+        }
+
+        /* ==============================
+           Section Card
+        ============================== */
+
+        .section-card {
+            background: white;
+
+            border-radius: 16px;
+
+            padding: 15px;
+
+            margin-bottom: 15px;
+
+            box-shadow: 0 2px 8px lightgray;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+
+            margin-bottom: 12px;
+        }
+
+        /* ==============================
+           Modules
+        ============================== */
+
+        .modules-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 8px;
+        }
+
+        .module-item {
+            border: 1px solid lightgray;
+
+            border-radius: 12px;
+
+            padding: 10px 2px;
+
+            text-align: center;
+
+            text-decoration: none;
+
+            color: black;
+
+            font-size: 0.7rem;
+
+            font-weight: bold;
+        }
+
+        .module-item:hover {
+            background-color: #fafafa;
+        }
+
+        .module-icon {
+            width: 36px;
+            height: 36px;
+
+            font-size: 0.95rem;
+        }
+
+        .food-icon {
+            background: #fff3e0;
+            color: #ff9800;
+        }
+
+        .booking-icon {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+
+        .splitter-icon {
+            background: lightyellow;
+            color: goldenrod;
+        }
+
+        .reward-icon {
+            background: lavender;
+            color: purple;
+        }
+
+        .profile-icon {
+            background: lightpink;
+            color: crimson;
+        }
+
+        /* ==============================
+           Recent Transactions
+        ============================== */
+
+        .transaction-header {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 10px;
+        }
+
+        .transaction-title {
+            font-size: 0.95rem;
+        }
+
+        .view-all {
+            color: deepskyblue;
+
+            font-size: 0.8rem;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+        .txn-row {
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid whitesmoke;
+        }
+
+        .txn-row:last-child {
+            border-bottom: none;
+        }
+
+        .txn-left {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            min-width: 0;
+        }
+
+        .txn-round-icon {
+            width: 36px;
+            height: 36px;
+
+            min-width: 36px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            font-size: 0.85rem;
+        }
+
+        /* Debit */
+
+        .debit-bg {
+            background: mistyrose;
+            color: red;
+        }
+
+        /* Credit */
+
+        .credit-bg {
+            background: honeydew;
+            color: green;
+        }
+
+        .txn-payee {
+            font-size: 0.85rem;
+
+            max-width: 190px;
+
+            overflow: hidden;
+
+            text-overflow: ellipsis;
+
+            white-space: nowrap;
+        }
+
+        .txn-date {
+            font-size: 0.65rem;
+
+            color: gray;
+
+            margin-top: 2px;
+        }
+
+        .txn-amount {
+            font-size: 0.85rem;
+
+            font-weight: bold;
+
+            white-space: nowrap;
+
+            margin-left: 8px;
+        }
+
+        .credit-amount {
+            color: green;
+        }
+
+        .debit-amount {
+            color: red;
+        }
+
+        /* ==============================
+           No Transactions
+        ============================== */
+
+        .no-transactions {
+            text-align: center;
+
+            color: gray;
+
+            font-size: 0.8rem;
+
+            padding: 10px;
+        }
+
+        /* ==============================
+           Small Screen
+        ============================== */
+
+        @media (max-width: 360px) {
+
+            .top-navbar {
+                padding: 12px 10px;
+            }
+
+            .brand h1 {
+                font-size: 1rem;
+            }
+
+            .brand p {
+                font-size: 0.55rem;
+            }
+
+            .toggle-btn {
+                padding: 6px 7px;
+
+                font-size: 0.6rem;
+            }
+
+            .logout-btn {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==============================
+         Mobile Application Shell
+    ============================== -->
+
+    <div class="mobile-shell">
+
+        <!-- ==============================
+             Top Navigation
+        ============================== -->
+
+        <nav class="top-navbar">
+
+            <!-- OneSphere Brand -->
+
+            <div class="brand">
+
+                <h1>
+                    OneSphere
+                </h1>
+
+                <p>
+                    UPI • Wallet • AI
+                </p>
+
+            </div>
+
+            <!-- Consumer / Merchant Switch -->
+
+            <div class="nav-toggles">
+
+                <!-- Consumer Active -->
+
+                <a
+                    href="/dashboard"
+                    class="toggle-btn active"
+                >
+                    <i class="fa-solid fa-user"></i>
+                    Consumer
+                </a>
+
+                <!-- Merchant -->
+
+                <a
+                    href="/merchant"
+                    class="toggle-btn"
+                >
+                    <i class="fa-solid fa-store"></i>
+                    Merchant
+                </a>
+
+            </div>
+
+            <!-- Logout -->
+
+            <a
+                href="/logout"
+                class="logout-btn"
+                title="Logout"
+            >
+                <i class="fa-solid fa-power-off"></i>
+            </a>
+
+        </nav>
+
+        <!-- ==============================
+             Main Content
+        ============================== -->
+
+        <div class="main-container">
+
+            <!-- ==============================
+                 Balance Card
+            ============================== -->
+
+            <div class="balance-card">
+
+                <a
+                    href="/history"
+                    class="btn-passbook"
+                >
+                    Passbook
+                </a>
+
+                <p class="balance-label">
+                    AVAILABLE BALANCE
+                </p>
+
+                <h2 class="balance-amount">
+                    ₹{{ "%.2f"|format(user['balance']) }}
+                </h2>
+
+                <p class="account-info">
+                    OneSphere Bank •
+                    A/C ********{{ user['account_last4'] }}
+                </p>
+
+                <span class="vpa-badge">
+                    {{ user['vpa'] }}
+                </span>
+
+            </div>
+
+            <!-- ==============================
+                 Quick Actions
+            ============================== -->
+
+            <div class="quick-actions-row">
+
+                <!-- Pay -->
+
+                <a
+                    href="/pay"
+                    class="action-box"
+                >
+                    <div class="squircle-icon bg-green">
+                        <i class="fa-solid fa-money-bill-transfer"></i>
+                    </div>
+
+                    <span class="action-label">
+                        Pay UPI
+                    </span>
+                </a>
+
+                <!-- Mobile Recharge -->
+
+                <a
+                    href="/recharge"
+                    class="action-box"
+                >
+                    <div class="squircle-icon bg-blue">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+
+                    <span class="action-label">
+                        Mobile
+                    </span>
+                </a>
+
+                <!-- Scan QR -->
+
+                <a
+                    href="/scan"
+                    class="action-box"
+                >
+                    <div class="squircle-icon bg-gray">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+
+                    <span class="action-label">
+                        Scan QR
+                    </span>
+                </a>
+
+                <!-- Receive -->
+
+                <a
+                    href="/receive"
+                    class="action-box"
+                >
+                    <div class="squircle-icon bg-pink">
+                        <i class="fa-solid fa-download"></i>
+                    </div>
+
+                    <span class="action-label">
+                        Receive
+                    </span>
+                </a>
+
+            </div>
+
+            <!-- ==============================
+                 OneSphere Services
+            ============================== -->
+
+            <div class="section-card">
+
+                <h3 class="section-title">
+                    OneSphere Services & Modules
+                </h3>
+
+                <div class="modules-grid">
+
+                    <!-- Food -->
+
+                    <a
+                        href="/food"
+                        class="module-item"
+                    >
+                        <div class="squircle-icon module-icon food-icon">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+
+                        Food Order
+                    </a>
+
+                    <!-- Bookings -->
+
+                    <a
+                        href="/bookings"
+                        class="module-item"
+                    >
+                        <div class="squircle-icon module-icon booking-icon">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+
+                        Bookings
+                    </a>
+
+                    <!-- Bill Split -->
+
+                    <a
+                        href="/splitter"
+                        class="module-item"
+                    >
+                        <div class="squircle-icon module-icon splitter-icon">
+                            <i class="fa-solid fa-file-invoice-dollar"></i>
+                        </div>
+
+                        Bill Split
+                    </a>
+
+                    <!-- Rewards -->
+
+                    <a
+                        href="/rewards"
+                        class="module-item"
+                    >
+                        <div class="squircle-icon module-icon reward-icon">
+                            <i class="fa-solid fa-gift"></i>
+                        </div>
+
+                        Rewards
+                    </a>
+
+                    <!-- Profile -->
+
+                    <a
+                        href="/profile"
+                        class="module-item"
+                    >
+                        <div class="squircle-icon module-icon profile-icon">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+
+                        Profile
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- ==============================
+                 Recent Transactions
+            ============================== -->
+
+            <div class="section-card">
+
+                <div class="transaction-header">
+
+                    <h3 class="transaction-title">
+                        Recent Transactions
+                    </h3>
+
+                    <a
+                        href="/history"
+                        class="view-all"
+                    >
+                        View all
+                    </a>
+
+                </div>
+
+                <!-- Transaction List -->
+
+                <div>
+
+                    {% if transactions %}
+
+                        {% for txn in transactions %}
+
+                            <div class="txn-row">
+
+                                <!-- Transaction Icon -->
+
+                                <div class="txn-left">
+
+                                    <div
+                                        class="txn-round-icon
+                                        {% if txn['txn_type'] == 'credit' %}
+                                            credit-bg
+                                        {% else %}
+                                            debit-bg
+                                        {% endif %}"
+                                    >
+
+                                        {% if txn['txn_type'] == 'credit' %}
+
+                                            <i class="fa-solid fa-arrow-down"></i>
+
+                                        {% else %}
+
+                                            <i class="fa-solid fa-arrow-up"></i>
+
+                                        {% endif %}
+
+                                    </div>
+
+                                    <!-- Transaction Details -->
+
+                                    <div>
+
+                                        <h4 class="txn-payee">
+                                            {{ txn['payee'] }}
+                                        </h4>
+
+                                        <p class="txn-date">
+                                            {{ txn['date_time'].strftime('%d %b, %I:%M %p') }}
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+                                <!-- Transaction Amount -->
+
+                                <div
+                                    class="txn-amount
+                                    {% if txn['txn_type'] == 'credit' %}
+                                        credit-amount
+                                    {% else %}
+                                        debit-amount
+                                    {% endif %}"
+                                >
+
+                                    {% if txn['txn_type'] == 'credit' %}
+
+                                        +
+
+                                    {% else %}
+
+                                        -
+
+                                    {% endif %}
+
+                                    ₹{{ "%.2f"|format(txn['amount']) }}
+
+                                </div>
+
+                            </div>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <p class="no-transactions">
+                            No recent transactions.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+<script src="{{ url_for('static', filename='js/script1.js') }}"></script>
+
+</body>
+
+</html>

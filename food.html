@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>OneSphere - Food Delivery</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================
+           Global Styles
+        ========================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: lightgray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           Mobile Container
+        ========================= */
+        .mobile-shell {
+            width: 100%;
+            max-width: 420px;
+            background: whitesmoke;
+            min-height: 100vh;
+            box-shadow: 0 10px 30px gray;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 25px;
+        }
+
+        /* =========================
+           Top Navbar
+        ========================= */
+        .top-navbar {
+            background-color: deepskyblue;
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            gap: 15px;
+            color: white;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+        }
+
+        .navbar-title {
+            font-size: 1.1rem;
+        }
+
+        .navbar-balance {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        /* =========================
+           Main Content
+        ========================= */
+        .main-container {
+            padding: 15px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .section-heading {
+            font-size: 0.9rem;
+            color: #555;
+            margin-bottom: 12px;
+        }
+
+        /* =========================
+           Food Cards
+        ========================= */
+        .food-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e0e0e0;
+        }
+
+        .food-info h4 {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .food-info p {
+            font-size: 0.8rem;
+            color: gray;
+        }
+
+        .btn-order {
+            background: deepskyblue;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* =========================
+           Checkout Box
+        ========================= */
+        .checkout-box {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 15px;
+            display: none;
+            border: 2px solid deepskyblue;
+        }
+
+        .checkout-title {
+            font-size: 1rem;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        /* =========================
+           Form Fields
+        ========================= */
+        .field-group {
+            margin-bottom: 15px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: gray;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid lightgray;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+            background: #fafafa;
+        }
+
+        /* =========================
+           Submit Button
+        ========================= */
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, deepskyblue, royalblue);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-shell">
+
+        <!-- Top Navbar -->
+        <nav class="top-navbar">
+
+            <a href="/dashboard" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+
+            <div>
+                <h2 class="navbar-title">
+                    Order Food & Dining
+                </h2>
+
+                <small class="navbar-balance">
+                    Balance: ₹{{ user.balance }}
+                </small>
+            </div>
+
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-container">
+
+            <!-- Restaurant Section -->
+            <h3 class="section-heading">
+                <i class="fa-solid fa-utensils"></i>
+                Popular Restaurants & Dishes
+            </h3>
+
+            <!-- Food Item 1 -->
+            <div class="food-card">
+
+                <div class="food-info">
+                    <h4>Cheese Burger & Fries</h4>
+                    <p>Fast Food Corner • ₹249</p>
+                </div>
+
+                <button class="btn-order"
+                        onclick="selectFood('Cheese Burger & Fries', 249)">
+                    Order
+                </button>
+
+            </div>
+
+            <!-- Food Item 2 -->
+            <div class="food-card">
+
+                <div class="food-info">
+                    <h4>Farmhouse Pizza (Medium)</h4>
+                    <p>Pizza Palace • ₹499</p>
+                </div>
+
+                <button class="btn-order"
+                        onclick="selectFood('Farmhouse Pizza', 499)">
+                    Order
+                </button>
+
+            </div>
+
+            <!-- Food Item 3 -->
+            <div class="food-card">
+
+                <div class="food-info">
+                    <h4>Chicken Biryani Special</h4>
+                    <p>Mughlai Darbar • ₹350</p>
+                </div>
+
+                <button class="btn-order"
+                        onclick="selectFood('Chicken Biryani', 350)">
+                    Order
+                </button>
+
+            </div>
+
+            <!-- Checkout Form Section -->
+            <div id="checkoutBox" class="checkout-box">
+
+                <h3 class="checkout-title">
+                    <i class="fa-solid fa-lock"></i>
+                    Confirm Food Payment
+                </h3>
+
+                <form action="/food" method="POST">
+
+                    <!-- Selected Item -->
+                    <div class="field-group">
+
+                        <label class="field-label">
+                            Selected Item
+                        </label>
+
+                        <input type="text"
+                               id="itemName"
+                               name="item_name"
+                               class="form-control"
+                               readonly
+                               required>
+
+                    </div>
+
+                    <!-- Amount -->
+                    <div class="field-group">
+
+                        <label class="field-label">
+                            Amount (₹)
+                        </label>
+
+                        <input type="number"
+                               id="itemAmount"
+                               name="amount"
+                               class="form-control"
+                               readonly
+                               required>
+
+                    </div>
+
+                    <!-- M-PIN -->
+                    <div class="field-group">
+
+                        <label class="field-label">
+                            Enter 4-Digit M-PIN
+                        </label>
+
+                        <input type="password"
+                               name="pin"
+                               class="form-control"
+                               placeholder="Enter M-PIN"
+                               maxlength="4"
+                               required>
+
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn-submit">
+                        Pay & Place Order
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Food Selection Script -->
+    <script>
+        function selectFood(name, price) {
+            document.getElementById('itemName').value = name;
+            document.getElementById('itemAmount').value = price;
+            document.getElementById('checkoutBox').style.display = 'block';
+
+            window.scrollTo({
+                top: document.body.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+    </script>
+<script src="{{ url_for('static', filename='js/script1.js') }}"></script>
+
+</body>
+
+</html>

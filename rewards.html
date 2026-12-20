@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>OneSphere - Rewards</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* =========================
+           Global Styles
+        ========================= */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-color: lightgray;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* =========================
+           Mobile Container
+        ========================= */
+        .mobile-shell {
+            width: 100%;
+            max-width: 420px;
+            background: whitesmoke;
+            min-height: 100vh;
+            box-shadow: 0 10px 30px gray;
+            overflow: hidden;
+            padding-bottom: 20px;
+        }
+
+        /* =========================
+           Top Navbar
+        ========================= */
+        .top-navbar {
+            background-color: goldenrod;
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            gap: 15px;
+            color: white;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+        }
+
+        .page-title {
+            font-size: 1.1rem;
+        }
+
+        /* =========================
+           Main Content
+        ========================= */
+        .main-container {
+            padding: 15px;
+        }
+
+        /* =========================
+           Reward Banner
+        ========================= */
+        .reward-banner {
+            background: linear-gradient(135deg, goldenrod, darkorange);
+            border-radius: 16px;
+            padding: 20px;
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .reward-label {
+            font-size: 0.75rem;
+            opacity: 0.9;
+        }
+
+        .reward-amount {
+            font-size: 2.2rem;
+            margin: 8px 0;
+        }
+
+        .reward-bank {
+            font-size: 0.75rem;
+        }
+
+        /* =========================
+           Partner Vouchers
+        ========================= */
+        .section-card {
+            background: white;
+            border-radius: 16px;
+            padding: 15px;
+            box-shadow: 0 2px 8px lightgray;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+
+        .voucher-text {
+            color: gray;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-shell">
+
+        <!-- Top Navbar -->
+        <nav class="top-navbar">
+            <a href="/dashboard" class="back-link">
+                <i class="fa-solid fa-arrow-left"></i>
+            </a>
+
+            <h1 class="page-title">
+                Rewards Hub
+            </h1>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="main-container">
+
+            <!-- Reward Banner -->
+            <div class="reward-banner">
+                <p class="reward-label">
+                    TOTAL CASHBACK EARNED
+                </p>
+
+                <h1 class="reward-amount">
+                    ₹845
+                </h1>
+
+                <p class="reward-bank">
+                    Credited to HDFC Bank
+                </p>
+            </div>
+
+            <!-- Partner Vouchers -->
+            <div class="section-card">
+                <h3 class="section-title">
+                    Partner Vouchers
+                </h3>
+
+                <p class="voucher-text">
+                    Flat ₹100 OFF on Swiggy • Use: ONESPHERE100
+                </p>
+            </div>
+
+        </div>
+    </div>
+<script src="{{ url_for('static', filename='js/script1.js') }}"></script>
+
+</body>
+
+</html>
+
